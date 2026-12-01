@@ -1,6 +1,6 @@
 // ── Page setup ───────────────────────────────────────────────────────────────
 #set page(paper: "us-letter", margin: 0.5in)
-#set text(font: "Avenir Next", size: 10pt)
+#set text(font: "Avenir Next", size: 9pt)
 #set par(spacing: 0.75em)
 #set strong(delta: 200)
 #set underline(offset: 2pt)
@@ -159,13 +159,14 @@
 }
 
 // \ShortAwardEntry{title}{date}{org}
-#let award-entry(title, date, org) = {
+// Optional url/label render as "[label]" after org, for verifiable awards.
+#let award-entry(title, date, org, url: none, label: "link") = {
   grid(
     columns: (date-col, 1fr),
     align: (right, left),
     column-gutter: date-gutter,
     inset: (y: 0.1em),
-    date, [#title. #text(size: 0.9em)[#emph(org)]]
+    date, [#title. #text(size: 0.9em)[#emph(org) #if url != none [\[#underline(link(url, label))\]]]]
   )
 }
 
@@ -449,27 +450,32 @@
 
 #subsection("As committee member")
 
-#thesis-entry([Tymon Vu], [2026], [Cal Poly])
+// Typst columns don't auto-balance, so break manually after the first half.
+#columns(2, gutter: 1em)[
+  #thesis-entry([Tymon Vu], [2026], [Cal Poly])
 
-#thesis-entry([Maggie Yang], [2025], [Cal Poly])
+  #thesis-entry([Maggie Yang], [2025], [Cal Poly])
 
-#thesis-entry([Jamie Luna], [2025], [Cal Poly])
+  #thesis-entry([Jamie Luna], [2025], [Cal Poly])
 
-#thesis-entry([Jordan Chew], [2024], [Cal Poly])
+  #thesis-entry([Jordan Chew], [2024], [Cal Poly])
 
-#thesis-entry([Nikhil Sridhar], [2023], [Cal Poly])
+  #thesis-entry([Nikhil Sridhar], [2023], [Cal Poly])
 
-#thesis-entry([Asmita Sharma], [2023], [Cal Poly])
+  #thesis-entry([Asmita Sharma], [2023], [Cal Poly])
 
-#thesis-entry([Martin Jiang], [2023], [Cal Poly])
+  #colbreak()
 
-#thesis-entry([Jiwon Lee], [2022], [Cal Poly])
+  #thesis-entry([Martin Jiang], [2023], [Cal Poly])
 
-#thesis-entry([Caleb Watts], [2021], [Cal Poly])
+  #thesis-entry([Jiwon Lee], [2022], [Cal Poly])
 
-#thesis-entry([Kylan Stewart], [2021], [Cal Poly])
+  #thesis-entry([Caleb Watts], [2021], [Cal Poly])
 
-#thesis-entry([Justin Evans], [2021], [Cal Poly])
+  #thesis-entry([Kylan Stewart], [2021], [Cal Poly])
+
+  #thesis-entry([Justin Evans], [2021], [Cal Poly])
+]
 
 #section("Teaching")
 
@@ -491,19 +497,19 @@
 
 #section("Honors and Awards")
 
-#award-entry("Honorable Mention for Best Paper", "2026", "Koli Calling International Conference on Computing Education Research (3/49 papers recognized)")
+#award-entry("Honorable Mention for Best Paper", "2026", "Koli Calling International Conference on Computing Education Research (3/49 papers recognized)", url: "https://doi.org/10.1145/3856208.3856238", label: "ACM DL")
 
-#award-entry("Cal Poly's nominee for the CSU Wang Family Award for Excellence in Teaching", "2025", "1 nominee per CSU campus.")
+#award-entry("Cal Poly's nominee for the CSU Wang Family Award for Excellence in Teaching", "2025", "1 nominee per CSU campus.", url: "https://web.archive.org/web/20250525223005/https://www.calstate.edu/csu-system/faculty-staff/wang-award/Pages/2025-nominees.aspx", label: "archive link")
 
-#award-entry("Outstanding Reviewer Award", "2024", "Koli Calling International Conference on Computing Education Research (6/80 reviewers)")
+#award-entry("Superb Reviewer Award", "2024", "Koli Calling International Conference on Computing Education Research (6/80 reviewers)", url: "https://ayaankazerouni.org/documents/2024/koli-2024-reviewer-award-cert.pdf", label: "certificate")
 
-#award-entry("Don and Paula Heye Annual Award for Outstanding Club Advisor (Hack4Impact)", "2024", "College of Engineering, Cal Poly")
+#award-entry("Don and Paula Heye Annual Award for Outstanding Club Advisor (Hack4Impact)", "2024", "College of Engineering, Cal Poly", url: "https://ceng.calpoly.edu/connection/2024/06/college-of-engineering-faculty-staff-honored-at-annual-award-ceremony/", label: "awards site")
 
-#award-entry("Graduate Student Service Award", "2020", "Department of Computer Science, Virginia Tech")
+#award-entry("Graduate Student Service Award", "2020", "Department of Computer Science, Virginia Tech", url: "https://web.archive.org/web/20230720203337/https://cs.vt.edu/News/cs2020-virtual-banquet.html", label: "VT CS archive page")
 
-#award-entry("2nd Best Paper Award, Research Track", "2019", "ACM SIGCSE Technical Symposium")
+#award-entry("2nd Best Paper Award, Research Track", "2019", "ACM SIGCSE Technical Symposium", url: "https://doi.org/10.1145/3287324.3287366", label: "ACM DL")
 
-#award-entry("1st Place in the SIGCSE Student Research Competition", "2018", "ACM SIGCSE Technical Symposium")
+#award-entry("1st Place in the SIGCSE Student Research Competition", "2018", "ACM SIGCSE Technical Symposium", url: "https://sigcse2018.sigcse.org/attendees/bestpapers.html#student-research-competition-grads", label: "SIGCSE 2018 awards")
 
 // #award-entry("2nd Place in the College of Math and Science Research Day", "2015", "University of West Georgia")
 
