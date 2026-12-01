@@ -49,16 +49,17 @@
     #text(size: 1.1em, weight: "semibold", smallcaps(title))
     #if note != none { [ #h(1fr) #text(size: 0.9em)[#note] ] }
   ]
-  line(length: 100%, stroke: (thickness: 0.5pt, paint: gray))
+  line(length: 100%, stroke: (thickness: 0.75pt, paint: gray))
 }
 
 #let subsection(title, note: none) = {
   v(0.3em)
   [
-    #text(size: 1.1em, style: "italic")[#title]
+    #text(size: 1.1em, weight: "semibold")[#title]
     #if note != none { [ #h(1fr) #text(size: 0.9em)[#note] ] }
   ]
-  line(length: 100%, stroke: (paint: gray, thickness: 0.3pt))
+  v(0.5em)
+  //line(length: 100%, stroke: (paint: gray, thickness: 0.1pt))
 }
 
 // \ShortRelevantEntry{title}{date}{org}
@@ -93,7 +94,7 @@
     align: (right, left),
     column-gutter: date-gutter,
     inset: (y: 0.1em),
-    date, [#role. #text(size: 0.9em)[#emph[#desc].]]
+    date, [#role. #emph[#desc]]
   )
 }
 
@@ -109,7 +110,7 @@
 }
 
 // \PeerReviewedPublicationEntry{title}{authors}{venue}{abbrev}{date}{note?}
-#let pub-entry(title, authors, venue, abbrev, date, note: none, doi: none) = {
+#let pub-entry(title, authors, venue, abbrev, date, note: none, doi: none, period: true) = {
   grid(
     columns: (date-col, 1fr),
     align: (right, left),
@@ -117,9 +118,9 @@
     inset: (y: 0.1em),
     [#abbrev #date],
     [
-      #emph(title).
+      #emph(title)#if period [.]
       #venue.
-      #text(size: 0.9em)[#authors.]
+      #authors.
       #if doi != none { text(size: 0.9em)[#underline(link("https://doi.org/" + doi, doi))] }
       #if note != none { [#note.] }
     ]
@@ -159,19 +160,24 @@
 }
 
 // \ShortAwardEntry{title}{date}{org}
-#let award-entry(title, date, org) = {
+// Optional url/label render as "[label]" after org, for verifiable awards.
+#let award-entry(title, date, org, url: none, label: "link") = {
   grid(
     columns: (date-col, 1fr),
     align: (right, left),
     column-gutter: date-gutter,
     inset: (y: 0.1em),
-    date, [#title. #text(size: 0.9em)[#emph(org)]]
+    date, [#title. #emph(org) #if url != none [\[#underline(link(url, label))\]]]
   )
 }
 
 // ── Document ──────────────────────────────────────────────────────────────────
 
 #cv-name
+
+#section("Research Interests")
+
+Computing education, including self-regulation in software development, social learning and help-seeking, and socially responsible computing. Current work explores multimodal data visualization authoring for visualization novices.
 
 #section("Employment")
 
@@ -181,7 +187,7 @@
 
 #employment-entry("Summer Adjunct Faculty", "05/2020–08/2020", "Computer Science, Virginia Tech, Blacksburg, VA")
 
-#employment-entry("Front-End Software Development Intern", "06/2017–08/2017", "Zappos.com, Las Vegas, NV")
+// #employment-entry("Front-End Software Development Intern", "06/2017–08/2017", "Zappos.com, Las Vegas, NV")
 
 #employment-entry("Graduate Research Assistant", "08/2015–04/2020", "Virginia Tech, Blacksburg, VA")
 
@@ -192,7 +198,7 @@
 )
 
 #education-entry(
-  "BS Computer Science", "2011–2015", "University of West Georgia, Carrolton, GA",
+  "BS Computer Science", "2011–2015", "University of West Georgia, Carrollton, GA",
 )
 
 #section("Peer-Reviewed Publications", note: [#student-author("Underlined") author names indicate student authors.])
@@ -254,7 +260,7 @@
   "What Topic Domains Interest Students in Socially Responsible Computing Coursework?",
   [*A. M. Kazerouni*, Z. Agha, A. Hubbard Cheuoua, M. Lee, J. Lehr, I. Yoon, Z. Wood],
   "Koli Calling International Conference on Computing Education Research", "Koli Calling", "2025",
-  doi: "10.1145/3769994.3770030",
+  doi: "10.1145/3769994.3770030", period: false
 )
 
 #pub-entry(
@@ -349,13 +355,15 @@
   doi: "10.1145/3059009.3059050",
 )
 
+#pagebreak()
+
 #subsection("Workshop Papers")
 
 #pub-entry(
   [Inkling: Exploring How Students Design Visualizations with Integrated Sketching, Natural Language, and Code Editing],
   [#student-author("S. Fisher"), A. P. Wright, *A. M. Kazerouni*],
   "4th IEEE VIS Workshop on Visualization Education, Literacy, and Activities",
-  "EduVis", "2026"
+  "EduVis @ VIS", "2026"
 )
 
 #subsection("Abstracts and Posters")
@@ -388,7 +396,7 @@
 
 #grant-entry(
   "NSF #2216687: Collaborative Research: BPC-A: Socially Responsible Computing: Promoting Latinx Student Retention Via Community Engagement in Early CS Courses",
-  [Z. Wood, *A. M. Kazerouni*, J. Lehr, M. Beheshti, S. Hooshmand, P. S. Inventado, K. Sood, K. Wortman, E. E. Kang, D. Krum, Y. Sun, F. Tang, I. Yoon, A. Kulkarni, A. Gautam],
+  [Z. Wood, *A. M. Kazerouni (Co-PI)*, J. Lehr, M. Beheshti, S. Hooshmand, P. S. Inventado, K. Sood, K. Wortman, E. E. Kang, D. Krum, Y. Sun, F. Tang, I. Yoon, A. Kulkarni, A. Gautam],
   "2022",
   "Total amount: $1.8M, Cal Poly share: $513K",
 )
@@ -449,27 +457,32 @@
 
 #subsection("As committee member")
 
-#thesis-entry([Tymon Vu], [2026], [Cal Poly])
+// Typst columns don't auto-balance, so break manually after the first half.
+#columns(2, gutter: 1em)[
+  #thesis-entry([Tymon Vu], [2026], [Cal Poly])
 
-#thesis-entry([Maggie Yang], [2025], [Cal Poly])
+  #thesis-entry([Maggie Yang], [2025], [Cal Poly])
 
-#thesis-entry([Jamie Luna], [2025], [Cal Poly])
+  #thesis-entry([Jamie Luna], [2025], [Cal Poly])
 
-#thesis-entry([Jordan Chew], [2024], [Cal Poly])
+  #thesis-entry([Jordan Chew], [2024], [Cal Poly])
 
-#thesis-entry([Nikhil Sridhar], [2023], [Cal Poly])
+  #thesis-entry([Nikhil Sridhar], [2023], [Cal Poly])
 
-#thesis-entry([Asmita Sharma], [2023], [Cal Poly])
+  #thesis-entry([Asmita Sharma], [2023], [Cal Poly])
 
-#thesis-entry([Martin Jiang], [2023], [Cal Poly])
+  #colbreak()
 
-#thesis-entry([Jiwon Lee], [2022], [Cal Poly])
+  #thesis-entry([Martin Jiang], [2023], [Cal Poly])
 
-#thesis-entry([Caleb Watts], [2021], [Cal Poly])
+  #thesis-entry([Jiwon Lee], [2022], [Cal Poly])
 
-#thesis-entry([Kylan Stewart], [2021], [Cal Poly])
+  #thesis-entry([Caleb Watts], [2021], [Cal Poly])
 
-#thesis-entry([Justin Evans], [2021], [Cal Poly])
+  #thesis-entry([Kylan Stewart], [2021], [Cal Poly])
+
+  #thesis-entry([Justin Evans], [2021], [Cal Poly])
+]
 
 #section("Teaching")
 
@@ -491,19 +504,19 @@
 
 #section("Honors and Awards")
 
-#award-entry("Honorable Mention for Best Paper", "2026", "Koli Calling International Conference on Computing Education Research (3/49 papers recognized)")
+#award-entry("Honorable Mention for Best Paper", "2026", "Koli Calling International Conference on Computing Education Research (3/49 papers recognized)", url: "https://doi.org/10.1145/3856208.3856238", label: "ACM DL")
 
-#award-entry("Cal Poly's nominee for the CSU Wang Family Award for Excellence in Teaching", "2025", "1 nominee per CSU campus.")
+#award-entry("Cal Poly's nominee for the CSU Wang Family Award for Excellence in Teaching", "2025", "1 nominee per CSU campus.", url: "https://web.archive.org/web/20250525223005/https://www.calstate.edu/csu-system/faculty-staff/wang-award/Pages/2025-nominees.aspx", label: "archive")
 
-#award-entry("Outstanding Reviewer Award", "2024", "Koli Calling International Conference on Computing Education Research (6/80 reviewers)")
+#award-entry("Superb Reviewer Award", "2024", "Koli Calling International Conference on Computing Education Research (6/80 reviewers)", url: "https://ayaankazerouni.org/documents/2024/koli-2024-reviewer-award-cert.pdf", label: "certificate")
 
-#award-entry("Don and Paula Heye Annual Award for Outstanding Club Advisor (Hack4Impact)", "2024", "College of Engineering, Cal Poly")
+#award-entry("Don and Paula Heye Annual Award for Outstanding Club Advisor (Hack4Impact)", "2024", "College of Engineering, Cal Poly", url: "https://ceng.calpoly.edu/connection/2024/06/college-of-engineering-faculty-staff-honored-at-annual-award-ceremony/", label: "site")
 
-#award-entry("Graduate Student Service Award", "2020", "Department of Computer Science, Virginia Tech")
+#award-entry("Graduate Student Service Award", "2020", "Department of Computer Science, Virginia Tech", url: "https://web.archive.org/web/20230720203337/https://cs.vt.edu/News/cs2020-virtual-banquet.html", label: "archive")
 
-#award-entry("2nd Best Paper Award, Research Track", "2019", "ACM SIGCSE Technical Symposium")
+#award-entry("2nd Best Paper Award, Research Track", "2019", "ACM SIGCSE Technical Symposium", url: "https://doi.org/10.1145/3287324.3287366", label: "ACM DL")
 
-#award-entry("1st Place in the SIGCSE Student Research Competition", "2018", "ACM SIGCSE Technical Symposium")
+#award-entry("1st Place in the SIGCSE Student Research Competition", "2018", "ACM SIGCSE Technical Symposium", url: "https://sigcse2018.sigcse.org/attendees/bestpapers.html#student-research-competition-grads", label: "site")
 
 // #award-entry("2nd Place in the College of Math and Science Research Day", "2015", "University of West Georgia")
 
@@ -514,22 +527,22 @@
 
 #subsection("External Service")
 
+#service-entry([Reviewer], [Transactions on Computing Education (TOCE)], "2022–present")
+
 #service-entry([Program Committee], [International Computing Education Research Conference (ICER)], "2022–present")
 
 #service-entry([Program Committee], [Koli Calling Computing Education Research Conference (Koli Calling)], "2024–present")
 
-#service-entry([Program Committee (Senior PC 2022–2024)], [SIGCSE Technical Symposium], "2019–2024, 2026")
+#service-entry([Reviewer (Senior Reviewer 2022–2024)], [SIGCSE Technical Symposium], "2019–2024, 2026")
 
 
 #service-entry([Reviewer], [Computer Science Education, Taylor & Francis], "2024")
 
-#service-entry([Reviewer], [Transactions on Computing Education (TOCE)], "2022–present")
+#service-entry([Reviewer], [Conference on Innovation and Technology in Computer Science Education (ITiCSE)], "2020, 2022, 2023")
 
-#service-entry([Program Committee], [Conference on Innovation and Technology in Computer Science Education (ITiCSE)], "2020, 2022, 2023")
+#service-entry([Artifact Evaluation Program Committee], [Foundations of Software Engineering Conference (FSE)], "2020–2022")
 
-#service-entry([Artefact Evaluation Program Committee], [Foundations of Software Engineering Conference (FSE)], "2020–2022")
-
-#service-entry([Artefact Evaluation Program Committee], [Automated Software Engineering Conference (ASE)], "2021, 2022")
+#service-entry([Artifact Evaluation Program Committee], [Automated Software Engineering Conference (ASE)], "2021, 2022")
 
 #service-entry([Demonstrations Track Program Committee], [International Conference on Software Engineering (ICSE)], "2021")
 
@@ -540,15 +553,15 @@
 
 #subsection("Institutional Service")
 
-#service-entry([CSSE tutoring centre advisor], [Cal Poly], "2021–present")
+#service-entry([CSSE Tutoring Centre advisor], [Cal Poly], "2021–present")
 
-#service-entry([Club advisor: Hack4Impact], [Cal Poly], "2021–present")
+#service-entry([Club Advisor: Hack4Impact], [Cal Poly], "2021–present")
 
-#service-entry([General Engineering Director Search Committee Member], [Cal Poly], "2024")
+#service-entry([General Engineering Director Search Committee Member], [Cal Poly], "2023–2024")
 
 #service-entry([CSSE Lecturer Search Committee Member], [Cal Poly], "2024")
 
-#service-entry([CSSE Tenure-track Search Committee Member], [Cal Poly], "2021")
+#service-entry([CSSE Tenure-track Search Committee Member], [Cal Poly], "2020–2021")
 
 #service-entry([President, Vice President, Treasurer/Cofounder], [CS Graduate Student Council, Virginia Tech], "2017–2020")
 
